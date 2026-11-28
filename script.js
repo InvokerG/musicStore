@@ -18,3 +18,27 @@ document.getElementById("search-button")
 
         container.innerHTML = products.map(renderProduct).join("");
     });
+
+    document.querySelectorAll("section").forEach(section => {
+
+    const carousel = section.querySelector(".product-carousel");
+    const prev = section.querySelector(".prev");
+    const next = section.querySelector(".next");
+
+    if (!carousel || !prev || !next) return;
+
+    prev.addEventListener("click", () => {
+        carousel.scrollBy({
+            left: -500,
+            behavior: "smooth"
+        });
+    });
+
+    next.addEventListener("click", () => {
+        carousel.scrollBy({
+            left: 500,
+            behavior: "smooth"
+        });
+    });
+
+});
