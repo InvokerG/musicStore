@@ -15,7 +15,7 @@ export function renderProduct(product) {
         <article>
             <h2>${product.brand} ${product.name}</h2>
 
-            <img src="http://127.0.0.1:8000${product.image}"
+            <img src="${new URL(product.image, "http://127.0.0.1:8000").href}"
                  width="200">
 
             <p>Price: $${product.price}</p>
@@ -38,4 +38,12 @@ export async function showProducts(productProvider) {
             container.innerHTML += renderProduct(product);
         }
     });
+}
+
+export async function searchProducts(query) {
+    const response = await fetch(
+        `http://127.0.0.1:8000/search/?search=${encodeURIComponent(query)}`
+    );
+
+    return await response.json();
 }

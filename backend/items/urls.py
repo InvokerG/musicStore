@@ -20,9 +20,11 @@ from django.conf import settings
 from django.conf.urls.static import static
 from items import views
 
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('items/', views.items_list)
+    path('items/', views.items_list),
+    path('search/', views.ItemSearch.as_view()),
 
 ]
 urlpatterns += static(
