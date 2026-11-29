@@ -6,6 +6,10 @@ function connectChat() {
     );
 
     socket.onopen = function () {
+        
+        chatMessages.hidden = false;
+        chatInputArea.hidden = false;
+        minimizeButton.textContent = "−";
         addNotification(
             "You are connected to NEIU Music Store Support."
         );
@@ -85,16 +89,21 @@ document.getElementById("chat-disconnect")
 
 
 const minimizeButton = document.getElementById("chat-minimize");
-const chatWindow = document.getElementById("chat-window");
+const chatMessages = document.getElementById("chat-messages");
+const chatInputArea = document.querySelector(".chat-input-area");
 
+// Start minimized
+chatMessages.hidden = true;
+chatInputArea.hidden = true;
+minimizeButton.textContent = "+";
+
+// Expand or minimize
 minimizeButton.addEventListener("click", () => {
 
-    chatWindow.classList.toggle("minimized");
+    const isHidden = chatMessages.hidden;
 
-    if (chatWindow.classList.contains("minimized")) {
-        minimizeButton.textContent = "+";
-    } else {
-        minimizeButton.textContent = "−";
-    }
+    chatMessages.hidden = !isHidden;
+    chatInputArea.hidden = !isHidden;
 
+    minimizeButton.textContent = isHidden ? "−" : "+";
 });

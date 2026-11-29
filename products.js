@@ -1,3 +1,5 @@
+import { addToCart, renderCart } from "./cart.js";
+
 export async function fetchProducts() {
     const response = await fetch(
         "http://127.0.0.1:8000/items/"
@@ -24,18 +26,32 @@ export function renderProduct(product) {
     `;
 }
 
-export async function showProducts(productProvider) {
-    const products = await productProvider();
+export async function showProducts(provider) {
+    const products = await provider();
 
-    products.forEach(product => {
-        const category = getCategory(product);
+    document.getElementById("new-products").innerHTML = "";
+    document.getElementById("used-products").innerHTML = "";
+    document.getElementById("deals-products").innerHTML = "";
 
-        const container = document.getElementById(
-            `${category}-products`
-        );
+    products.forEach(p => {
+        const id = `${getCategory(p)}-products`;
+        const container = document.getElementById(id);
 
         if (container) {
-            container.innerHTML += renderProduct(product);
+            const wrapper = document.createElement("div");
+
+            wrapper.innerHTML = renderProduct(p);
+
+            const button = document.createElement("button");
+
+            button.textContent = "Add to Cart";
+
+            button.addEventListener("click", () => {
+                addToCart(p);
+            });
+
+            wrapper.appendChild(button);
+            container.appendChild(wrapper);
         }
     });
 }
@@ -47,3 +63,4 @@ export async function searchProducts(query) {
 
     return await response.json();
 }
+

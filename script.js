@@ -5,11 +5,25 @@ import {
     renderProduct
 } from "./products.js";
 
+import { renderCart } from "./cart.js";
 import { sendMessage } from "./chat.js";
 
-
+// Initialize products and shopping cart
 showProducts(fetchProducts);
+renderCart();
 
+// Shopping cart button
+const cartButton = document.getElementById("cart-button");
+const cartBody = document.getElementById("cart-body");
+
+cartButton.addEventListener("click", () => {
+
+    cartBody.hidden = !cartBody.hidden;
+
+    cartButton.textContent = cartBody.hidden ? "+" : "−";
+});
+
+// Search functionality
 document.getElementById("search-button")
     .addEventListener("click", async () => {
 
@@ -22,7 +36,8 @@ document.getElementById("search-button")
         container.innerHTML = products.map(renderProduct).join("");
     });
 
-    document.querySelectorAll("section").forEach(section => {
+// Product carousel
+document.querySelectorAll("section").forEach(section => {
 
     const carousel = section.querySelector(".product-carousel");
     const prev = section.querySelector(".prev");
@@ -43,13 +58,16 @@ document.getElementById("search-button")
             behavior: "smooth"
         });
     });
-
 });
-document.getElementById("chat-send").addEventListener("click", () => {
-    const input = document.getElementById("chat-input");
 
-    if (input.value.trim() !== "") {
-        sendMessage(input.value);
-        input.value = "";
-    }
-});
+// Customer support chat
+document.getElementById("chat-send")
+    .addEventListener("click", () => {
+
+        const input = document.getElementById("chat-input");
+
+        if (input.value.trim() !== "") {
+            sendMessage(input.value);
+            input.value = "";
+        }
+    });
