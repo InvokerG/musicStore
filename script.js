@@ -5,6 +5,9 @@ import {
     renderProduct
 } from "./products.js";
 
+import { sendMessage } from "./chat.js";
+
+
 showProducts(fetchProducts);
 
 document.getElementById("search-button")
@@ -41,4 +44,12 @@ document.getElementById("search-button")
         });
     });
 
+});
+document.getElementById("chat-send").addEventListener("click", () => {
+    const input = document.getElementById("chat-input");
+
+    if (input.value.trim() !== "") {
+        sendMessage(input.value);
+        input.value = "";
+    }
 });
